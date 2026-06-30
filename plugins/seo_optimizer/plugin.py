@@ -1,10 +1,10 @@
 import json
 from django.utils.html import strip_tags
 from django.template.defaultfilters import truncatewords
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage import hooks
 from blog.models import Article, Category, Tag
-from djangoblog.utils import get_blog_setting
+from cloud_side_cottage.utils import get_blog_setting
 
 
 class SeoOptimizerPlugin(BasePlugin):
@@ -23,7 +23,7 @@ class SeoOptimizerPlugin(BasePlugin):
 
         from django.utils.html import escape
         from django.utils.text import Truncator
-        from djangoblog.utils import CommonMarkdown
+        from cloud_side_cottage.utils import CommonMarkdown
         
         # 处理description：markdown -> HTML -> 纯文本，彻底去除格式
         html_content = CommonMarkdown.get_markdown(article.body)

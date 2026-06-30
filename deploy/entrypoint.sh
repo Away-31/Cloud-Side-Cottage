@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-NAME="djangoblog"
-DJANGODIR=/code/djangoblog
+NAME="cloud-side-cottage"
+DJANGODIR=/code/cloud-side-cottage
 USER=root
 GROUP=root
 NUM_WORKERS=1
-DJANGO_WSGI_MODULE=djangoblog.wsgi
+DJANGO_WSGI_MODULE=cloud_side_cottage.wsgi
 
 
 echo "Starting $NAME as `whoami`"

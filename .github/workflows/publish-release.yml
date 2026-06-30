@@ -37,4 +37,4 @@ jobs:
           platforms: |
             linux/amd64
             linux/arm64
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/djangoblog:${{ github.event.release.tag_name }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/cloud-side-cottage:${{ github.event.release.tag_name }}

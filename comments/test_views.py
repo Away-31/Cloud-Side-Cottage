@@ -6,7 +6,7 @@ from django.test import TransactionTestCase
 from django.urls import reverse
 
 from comments.models import Comment
-from djangoblog.test_base import BaseTestCase, ViewTestMixin
+from cloud_side_cottage.test_base import BaseTestCase, ViewTestMixin
 
 
 class CommentViewTest(TransactionTestCase, ViewTestMixin):

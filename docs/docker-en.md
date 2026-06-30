@@ -45,7 +45,7 @@ docker-compose -f docker-compose.yml -f deploy/docker-compose/docker-compose.es.
 After the containers start for the first time, you'll need to execute some initialization commands inside the application container.
 
 ```bash
-# Get a shell inside the djangoblog application container (named 'web')
+# Get a shell inside the cloud-side-cottage application container (named 'web')
 docker-compose exec web bash
 
 # Inside the container, run the following commands:
@@ -77,13 +77,13 @@ docker run -d \
   -e DJANGO_MYSQL_HOST='your-mysql-host' \
   -e DJANGO_MYSQL_USER='your-mysql-user' \
   -e DJANGO_MYSQL_PASSWORD='your-mysql-password' \
-  -e DJANGO_MYSQL_DATABASE='djangoblog' \
-  --name djangoblog \
+  -e DJANGO_MYSQL_DATABASE='cloud_side_cottage' \
+  --name cloud-side-cottage \
   liangliangyy/djangoblog:latest
 ```
 
 - **Access Your Blog**: After startup, visit `http://127.0.0.1:8000`.
-- **Create Superuser**: `docker exec -it djangoblog python manage.py createsuperuser`
+- **Create Superuser**: `docker exec -it cloud-side-cottage python manage.py createsuperuser`
 
 ## 4. Configuration (Environment Variables)
 
@@ -95,9 +95,9 @@ Most of the project's configuration is managed through environment variables. Yo
 | `DJANGO_DEBUG`            | `False`                                                                  | Toggles Django's debug mode.                                        |
 | `DJANGO_MYSQL_HOST`       | `mysql`                                                                  | Database hostname.                                                  |
 | `DJANGO_MYSQL_PORT`       | `3306`                                                                   | Database port.                                                      |
-| `DJANGO_MYSQL_DATABASE`   | `djangoblog`                                                             | Database name.                                                      |
+| `DJANGO_MYSQL_DATABASE`   | `cloud_side_cottage`                                                             | Database name.                                                      |
 | `DJANGO_MYSQL_USER`       | `root`                                                                   | Database username.                                                  |
-| `DJANGO_MYSQL_PASSWORD`   | `djangoblog_123`                                                         | Database password.                                                  |
+| `DJANGO_MYSQL_PASSWORD`   | `csc_123`                                                         | Database password.                                                  |
 | `DJANGO_REDIS_URL`        | `redis:6379/0`                                                           | Redis connection URL (for caching).                                 |
 | `DJANGO_ELASTICSEARCH_HOST`| `elasticsearch:9200`                                                 | Elasticsearch host address.                                         |
 | `DJANGO_EMAIL_HOST`       | `smtp.example.org`                                                       | Email server address.                                               |

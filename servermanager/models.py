@@ -21,11 +21,13 @@ class EmailSendLog(models.Model):
     emailto = models.CharField('收件人', max_length=300)
     title = models.CharField('邮件标题', max_length=2000)
     content = models.TextField('邮件内容')
-    send_result = models.BooleanField('结果', default=False)
+    send_result = models.BooleanField('发送结果', default=False)
+    error_message = models.TextField('错误信息', blank=True, default='')
     creation_time = models.DateTimeField('创建时间', auto_now_add=True)
 
     def __str__(self):
-        return self.title
+        status = '✅' if self.send_result else '❌'
+        return f'{status} {self.title} → {self.emailto}'
 
     class Meta:
         verbose_name = '邮件发送log'

@@ -1,8 +1,8 @@
 from django.apps import AppConfig
 
-class DjangoblogAppConfig(AppConfig):
+class CloudSideCottageAppConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'djangoblog'
+    name = 'cloud_side_cottage'
 
     def ready(self):
         super().ready()

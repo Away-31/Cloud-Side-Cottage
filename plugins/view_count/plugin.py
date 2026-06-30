@@ -1,5 +1,5 @@
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage import hooks
 
 
 class ViewCountPlugin(BasePlugin):

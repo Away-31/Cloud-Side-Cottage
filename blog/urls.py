@@ -2,6 +2,7 @@ from django.urls import path
 from django.views.decorators.cache import cache_page
 
 from . import views
+from .search_suggest import SearchSuggestView
 
 app_name = "blog"
 urlpatterns = [
@@ -59,4 +60,8 @@ urlpatterns = [
         r'clean',
         views.clean_cache_view,
         name='clean'),
+    path(
+        'api/search/suggest/',
+        SearchSuggestView.as_view(),
+        name='search_suggest'),
 ]

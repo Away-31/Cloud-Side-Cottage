@@ -15,11 +15,11 @@ from django.utils.safestring import mark_safe
 
 from blog.models import Article, Category, Tag, Links, SideBar, LinkShowType
 from comments.models import Comment
-from djangoblog.utils import CommonMarkdown, sanitize_html
-from djangoblog.utils import cache
-from djangoblog.utils import get_current_site
+from cloud_side_cottage.utils import CommonMarkdown, sanitize_html
+from cloud_side_cottage.utils import cache
+from cloud_side_cottage.utils import get_current_site
 from oauth.models import OAuthUser
-from djangoblog.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage import hooks
 
 logger = logging.getLogger(__name__)
 
@@ -59,8 +59,8 @@ def custom_markdown(content):
     html_content = CommonMarkdown.get_markdown(content)
     
     # 然后应用插件过滤器优化HTML
-    from djangoblog.plugin_manage import hooks
-    from djangoblog.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
+    from cloud_side_cottage.plugin_manage import hooks
+    from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
     optimized_html = hooks.apply_filters(ARTICLE_CONTENT_HOOK_NAME, html_content)
     
     return mark_safe(optimized_html)
@@ -92,7 +92,7 @@ def render_article_content(context, article, is_summary=False):
     # 如果是摘要模式，先截断内容再应用插件
     if is_summary:
         # 从配置中获取摘要长度
-        from djangoblog.utils import get_blog_setting
+        from cloud_side_cottage.utils import get_blog_setting
         from django.template.defaultfilters import truncatechars_html
 
         blogsetting = get_blog_setting()
@@ -102,8 +102,8 @@ def render_article_content(context, article, is_summary=False):
         html_content = truncatechars_html(html_content, summary_length)
     
     # 然后应用插件过滤器，传递完整的上下文
-    from djangoblog.plugin_manage import hooks
-    from djangoblog.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
+    from cloud_side_cottage.plugin_manage import hooks
+    from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
     
     # 获取request对象
     request = context.get('request')
@@ -129,7 +129,7 @@ def render_article_content(context, article, is_summary=False):
 
 @register.simple_tag
 def get_markdown_toc(content):
-    from djangoblog.utils import CommonMarkdown
+    from cloud_side_cottage.utils import CommonMarkdown
     body, toc = CommonMarkdown.get_markdown_with_toc(content)
     return mark_safe(toc)
 
@@ -194,7 +194,7 @@ def truncatechars_content(content):
     :return:
     """
     from django.template.defaultfilters import truncatechars_html
-    from djangoblog.utils import get_blog_setting
+    from cloud_side_cottage.utils import get_blog_setting
     blogsetting = get_blog_setting()
     return truncatechars_html(content, blogsetting.article_sub_length)
 
@@ -215,7 +215,7 @@ def load_breadcrumb(article):
     :return:
     """
     names = article.get_category_tree()
-    from djangoblog.utils import get_blog_setting
+    from cloud_side_cottage.utils import get_blog_setting
     blogsetting = get_blog_setting()
     site = get_current_site().domain
     names.append((blogsetting.site_name, '/'))
@@ -260,7 +260,7 @@ def load_sidebar(user, linktype):
         return value
     else:
         logger.info('load sidebar')
-        from djangoblog.utils import get_blog_setting
+        from cloud_side_cottage.utils import get_blog_setting
         blogsetting = get_blog_setting()
 
         # 优化：添加select_related/prefetch_related减少查询
@@ -415,7 +415,7 @@ def load_article_detail(article, isindex, user, query=None):
     :param query: 搜索查询词（用于高亮）
     :return:
     """
-    from djangoblog.utils import get_blog_setting
+    from cloud_side_cottage.utils import get_blog_setting
     blogsetting = get_blog_setting()
 
     return {
@@ -437,7 +437,7 @@ def load_article_detail_with_highlight(article, highlighted, isindex, user):
     :param user: 当前用户
     :return:
     """
-    from djangoblog.utils import get_blog_setting
+    from cloud_side_cottage.utils import get_blog_setting
     blogsetting = get_blog_setting()
 
     return {
@@ -593,7 +593,7 @@ def render_plugin_widgets(context, position, **kwargs):
     Returns:
         按优先级排序的所有插件HTML内容
     """
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
     
     widgets = []
     
@@ -625,7 +625,7 @@ def plugin_critical_head_resources(context):
     用于防闪烁脚本等必须在页面渲染前执行的关键代码。
     这些资源会在<head>标签的最开始位置加载，在所有CSS之前。
     """
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
 
     resources = []
 
@@ -644,7 +644,7 @@ def plugin_critical_head_resources(context):
 @register.simple_tag(takes_context=True)
 def plugin_head_resources(context):
     """渲染所有插件的head资源（仅自定义HTML，CSS已集成到压缩系统）"""
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
 
     resources = []
 
@@ -664,7 +664,7 @@ def plugin_head_resources(context):
 @register.simple_tag(takes_context=True)
 def plugin_body_resources(context):
     """渲染所有插件的body资源（仅自定义HTML，JS已集成到压缩系统）"""
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
     
     resources = []
     
@@ -684,7 +684,7 @@ def plugin_body_resources(context):
 @register.inclusion_tag('plugins/css_includes.html')
 def plugin_compressed_css():
     """插件CSS压缩包含模板"""
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
     
     css_files = []
     for plugin in get_loaded_plugins():
@@ -698,7 +698,7 @@ def plugin_compressed_css():
 @register.inclusion_tag('plugins/js_includes.html')
 def plugin_compressed_js():
     """插件JS压缩包含模板"""
-    from djangoblog.plugin_manage.loader import get_loaded_plugins
+    from cloud_side_cottage.plugin_manage.loader import get_loaded_plugins
     
     js_files = []
     for plugin in get_loaded_plugins():
@@ -719,7 +719,7 @@ def plugin_widget(context, plugin_name, widget_type='default', **kwargs):
     使用方式：
     {% plugin_widget 'article_recommendation' 'bottom' article=article count=5 %}
     """
-    from djangoblog.plugin_manage.loader import get_plugin_by_slug
+    from cloud_side_cottage.plugin_manage.loader import get_plugin_by_slug
     
     plugin = get_plugin_by_slug(plugin_name)
     if plugin and hasattr(plugin, 'render_template'):

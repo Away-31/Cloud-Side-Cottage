@@ -1,6 +1,6 @@
 from django.test import TestCase
 
-from djangoblog.utils import *
+from cloud_side_cottage.utils import *
 
 
 class DjangoBlogTest(TestCase):

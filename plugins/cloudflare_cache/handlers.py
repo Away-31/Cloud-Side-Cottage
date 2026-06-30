@@ -86,7 +86,7 @@ class CloudflareCacheHandler:
         Returns:
             需要清除的URL列表
         """
-        from djangoblog.utils import get_current_site
+        from cloud_side_cottage.utils import get_current_site
 
         try:
             site = get_current_site()
@@ -150,7 +150,7 @@ class CloudflareCacheHandler:
         Returns:
             需要清除的URL列表
         """
-        from djangoblog.utils import get_current_site
+        from cloud_side_cottage.utils import get_current_site
 
         try:
             site = get_current_site()

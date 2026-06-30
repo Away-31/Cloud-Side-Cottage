@@ -17,10 +17,10 @@ from haystack.views import SearchView
 
 from blog.models import Article, Category, LinkShowType, Links, Tag
 from comments.forms import CommentForm
-from djangoblog.plugin_manage import hooks
-from djangoblog.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
-from djangoblog.utils import cache, get_blog_setting, get_sha256
-from djangoblog.mixins import (
+from cloud_side_cottage.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
+from cloud_side_cottage.utils import cache, get_blog_setting, get_sha256
+from cloud_side_cottage.mixins import (
     SlugCachedMixin,
     ArticleListMixin,
     OptimizedArticleQueryMixin,
@@ -100,13 +100,18 @@ class ArticleDetailView(DetailView):
 
         # 优化：直接查询父评论，减少数据库查询
         from comments.models import Comment
+        
+        # 评论排序：支持 newest / oldest
+        comment_sort = self.request.GET.get('comment_sort', 'newest')
+        order = '-id' if comment_sort == 'newest' else 'id'
+        
         parent_comments = Comment.objects.filter(
             article=self.object,
             parent_comment=None,
             is_enable=True
         ).select_related('author').prefetch_related(
             'comment_set__author'  # 预加载子评论及其作者
-        ).order_by('-id')
+        ).order_by(order)
 
         # 获取所有评论用于总数显示
         article_comments = self.object.comment_list()
@@ -129,13 +134,14 @@ class ArticleDetailView(DetailView):
 
         if next_page:
             kwargs[
-                'comment_next_page_url'] = self.object.get_absolute_url() + f'?comment_page={next_page}#commentlist-container'
+                'comment_next_page_url'] = self.object.get_absolute_url() + f'?comment_page={next_page}&comment_sort={comment_sort}#commentlist-container'
         if prev_page:
             kwargs[
-                'comment_prev_page_url'] = self.object.get_absolute_url() + f'?comment_page={prev_page}#commentlist-container'
+                'comment_prev_page_url'] = self.object.get_absolute_url() + f'?comment_page={prev_page}&comment_sort={comment_sort}#commentlist-container'
         kwargs['form'] = comment_form
         kwargs['article_comments'] = article_comments
         kwargs['p_comments'] = p_comments
+        kwargs['comment_sort'] = comment_sort
         kwargs['comment_count'] = len(
             article_comments) if article_comments else 0
 
@@ -149,7 +155,7 @@ class ArticleDetailView(DetailView):
         blog_setting = get_blog_setting()
         from django.utils.html import strip_tags
         from django.utils.text import Truncator
-        from djangoblog.utils import CommonMarkdown
+        from cloud_side_cottage.utils import CommonMarkdown
         
         # 处理description：markdown -> HTML -> 纯文本，彻底去除格式
         html_content = CommonMarkdown.get_markdown(article.body)
@@ -166,7 +172,7 @@ class ArticleDetailView(DetailView):
         context['seo_keywords'] = keywords
         
         # 触发文章详情加载钩子，让插件可以添加额外的上下文数据
-        from djangoblog.plugin_manage.hook_constants import ARTICLE_DETAIL_LOAD
+        from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_DETAIL_LOAD
         hooks.run_action(ARTICLE_DETAIL_LOAD, article=article, context=context, request=self.request)
         
         # Action Hook, 通知插件"文章详情已获取"
@@ -393,10 +399,10 @@ def fileupload(request):
 
 # ===== 错误处理视图 =====
 # 注意：这些函数保留是为了向后兼容
-# 实际实现已经移动到 djangoblog.error_views
+# 实际实现已经移动到 cloud_side_cottage.error_views
 # 可以在 urls.py 中直接引用新的实现
 
-from djangoblog.error_views import (
+from cloud_side_cottage.error_views import (
     page_not_found_view,
     server_error_view,
     permission_denied_view

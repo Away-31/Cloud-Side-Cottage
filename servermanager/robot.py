@@ -8,7 +8,7 @@ from werobot import WeRoBot
 from werobot.replies import ArticlesReply, Article
 from werobot.session.filestorage import FileStorage
 
-from djangoblog.utils import get_sha256
+from cloud_side_cottage.utils import get_sha256
 from servermanager.api.blogapi import BlogApi
 from servermanager.api.commonapi import ChatGPT, CommandHandler
 from .MemcacheStorage import MemcacheStorage

@@ -3088,3 +3088,13 @@ textarea:focus,
 select:focus {
   transition: all 0.2s ease;
 }
+
+/* ==================== AOS 动画细化 ==================== */
+/* 减轻动画对 prefers-reduced-motion 用户的干扰 */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

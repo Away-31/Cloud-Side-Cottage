@@ -127,7 +127,7 @@ class CommonMarkdown:
 
 
 def send_email(emailto, title, content):
-    from djangoblog.blog_signals import send_email_signal
+    from cloud_side_cottage.blog_signals import send_email_signal
     send_email_signal.send(
         send_email.__class__,
         emailto=emailto,
@@ -155,7 +155,7 @@ def get_blog_setting():
         from blog.models import BlogSettings
         if not BlogSettings.objects.count():
             setting = BlogSettings()
-            setting.site_name = 'djangoblog'
+            setting.site_name = 'Cloud-Side-Cottage'
             setting.site_description = '基于Django的博客系统'
             setting.site_seo_description = '基于Django的博客系统'
             setting.site_keywords = 'Django,Python'

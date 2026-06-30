@@ -35,6 +35,6 @@ class Command(BaseCommand):
             article.tags.add(basetag)
             article.save()
 
-        from djangoblog.utils import cache
+        from cloud_side_cottage.utils import cache
         cache.clear()
         self.stdout.write(self.style.SUCCESS('created test datas \n'))

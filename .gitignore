@@ -65,8 +65,11 @@ target/
 # virtualenv
 venv/
 
+# Database
+*.sqlite3
+
 collectedstatic/
-djangoblog/whoosh_index/
+cloud_side_cottage/whoosh_index/
 whoosh_index/
 google93fd32dbd906620a.html
 baidu_verify_FlHL7cUyC9.html

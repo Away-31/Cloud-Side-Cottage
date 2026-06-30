@@ -11,12 +11,12 @@
     <div class="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 lg:px-6">
 
         {# Logo #}
-        <a href="/" class="group flex flex-col items-end leading-none">
-            <span class="text-2xl sm:text-3xl lg:text-[2.125rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
+        <a href="/" class="group flex flex-col items-end leading-none shrink-0">
+            <span class="whitespace-nowrap text-2xl sm:text-3xl lg:text-[2.125rem] font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
                 {{ SITE_NAME }}
             </span>
             {% if SITE_DESCRIPTION %}
-            <span class="text-[11px] text-muted-foreground tracking-wide">
+            <span class="text-[11px] text-muted-foreground tracking-wide mt-1">
                 {{ SITE_DESCRIPTION }}
             </span>
             {% endif %}
@@ -32,7 +32,7 @@
              hx-push-url="true">
             {% current_nav_item request as nav_active %}
             <a href="{% url 'blog:index' %}"
-               class="relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if nav_active == 'index' %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
+               class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if nav_active == 'index' %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
                {% if nav_active == 'index' %}aria-current="page"{% endif %}>
                 {% trans 'index' %}
                 {% if nav_active == 'index' %}<span class="absolute bottom-0 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary"></span>{% endif %}
@@ -49,7 +49,7 @@
                     <button @click="open = !open"
                             :aria-expanded="open.toString()"
                             aria-haspopup="true"
-                            class="relative flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == category.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}">
+                            class="relative flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == category.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}">
                         {{ category.name }}
                         <svg class="size-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -78,7 +78,7 @@
                 {% else %}
                 {# Leaf category — simple link #}
                 <a href="{{ category.get_absolute_url }}"
-                   class="relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == category.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}">
+                   class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == category.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}">
                     {{ category.name }}
                     {% if request.path == category.get_absolute_url %}<span class="absolute bottom-0 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary"></span>{% endif %}
                 </a>
@@ -89,14 +89,14 @@
             <span class="mx-1 h-4 w-px bg-border/60"></span>
 
             <a href="{% url 'blog:archives' %}"
-               class="relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if nav_active == 'archives' %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
+               class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if nav_active == 'archives' %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
                {% if nav_active == 'archives' %}aria-current="page"{% endif %}>
                 归档
                 {% if nav_active == 'archives' %}<span class="absolute bottom-0 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary"></span>{% endif %}
             </a>
             {% for page in nav_pages %}
                 <a href="{{ page.get_absolute_url }}"
-                   class="relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == page.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
+                   class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 hover:bg-secondary hover:text-foreground {% if request.path == page.get_absolute_url %}text-primary bg-primary/5{% else %}text-muted-foreground{% endif %}"
                    {% if request.path == page.get_absolute_url %}aria-current="page"{% endif %}>
                     {{ page.title }}
                     {% if request.path == page.get_absolute_url %}<span class="absolute bottom-0 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary"></span>{% endif %}
@@ -106,27 +106,63 @@
             {# External: tools site #}
             <span class="mx-2 h-4 w-px bg-border"></span>
             <a href="https://tools.lylinux.net/" target="_blank" rel="noopener"
-               class="flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground">
+               class="flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground">
                 工具站
                 <svg class="size-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
         </nav>
 
-        {# Desktop inline search bar #}
-        <form action="{% url 'search' %}" method="get"
-              class="hidden lg:flex items-center gap-2 h-9 w-44 rounded-lg border border-border bg-secondary/60 px-3 transition-all duration-300 focus-within:w-56 focus-within:border-primary/40 focus-within:bg-background focus-within:ring-2 focus-within:ring-primary/20">
-            <svg class="size-4 shrink-0 text-muted-foreground pointer-events-none"
-                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input id="header-search-input"
-                   name="q"
-                   type="search"
-                   placeholder="搜索文章..."
-                   aria-label="{% trans 'Search articles' %}"
-                   class="flex-1 min-w-0 appearance-none bg-transparent p-0 border-0 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"/>
-        </form>
+        {# Desktop inline search bar with autocomplete #}
+        <div x-data="searchAutocomplete()"
+             class="relative hidden lg:block">
+            <form action="{% url 'search' %}" method="get"
+                  class="flex items-center gap-2 h-9 w-44 rounded-lg border border-border bg-secondary/60 px-3 transition-all duration-300 focus-within:w-56 focus-within:border-primary/40 focus-within:bg-background focus-within:ring-2 focus-within:ring-primary/20"
+                  @keydown="onKeydown">
+                <svg class="size-4 shrink-0 text-muted-foreground pointer-events-none"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input id="header-search-input"
+                       name="q"
+                       type="search"
+                       x-model="query"
+                       placeholder="搜索文章..."
+                       @keydown="onKeydown"
+                       @click="query.length > 0 && suggestions.length > 0 && (showDropdown = true)"
+                       @blur="setTimeout(() => showDropdown = false, 200)"
+                       aria-label="{% trans 'Search articles' %}"
+                       class="flex-1 min-w-0 appearance-none bg-transparent p-0 border-0 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"/>
+            </form>
+
+            {# Autocomplete dropdown #}
+            <div x-show="showDropdown"
+                 x-cloak
+                 x-transition:enter="transition ease-out duration-100"
+                 x-transition:enter-start="opacity-0 translate-y-1"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 class="absolute top-full mt-1.5 w-full min-w-[280px] rounded-xl border border-border bg-card shadow-lg z-50 overflow-hidden">
+                <template x-for="(item, index) in suggestions" :key="item.url">
+                    <a :href="item.url"
+                       x-html="highlightMatch(item.title)"
+                       :class="index === selectedIndex ? 'bg-primary/10 text-primary' : 'text-foreground hover:bg-secondary'"
+                       class="block px-4 py-2.5 text-sm transition-colors border-b border-border/50 last:border-0">
+                    </a>
+                </template>
+                <div x-show="suggestions.length === 0 && query.length >= 1 && !isLoading"
+                     class="px-4 py-3 text-xs text-muted-foreground text-center">
+                    无匹配结果
+                </div>
+                <div x-show="isLoading"
+                     class="px-4 py-3 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+                    <svg class="animate-spin size-3" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                    </svg>
+                    搜索中...
+                </div>
+            </div>
+        </div>
 
         {# Right: theme toggle + mobile menu #}
         <div class="ml-auto flex items-center gap-0.5 lg:ml-0">

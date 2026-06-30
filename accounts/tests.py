@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import BlogUser
 from blog.models import Article, Category
-from djangoblog.utils import *
+from cloud_side_cottage.utils import *
 from . import utils
 
 

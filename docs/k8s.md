@@ -28,8 +28,8 @@
 我们建议将 DjangoBlog 相关的所有资源都部署在一个独立的命名空间中，便于管理。
 
 ```bash
-# 创建一个名为 djangoblog 的命名空间
-kubectl create namespace djangoblog
+# 创建一个名为 cloud-side-cottage 的命名空间
+kubectl create namespace cloud-side-cottage
 ```
 
 ### 步骤 2: 配置持久化存储
@@ -42,7 +42,7 @@ ssh user@master-node
 
 # 创建所需的存储目录
 sudo mkdir -p /mnt/local-storage-db
-sudo mkdir -p /mnt/local-storage-djangoblog
+sudo mkdir -p /mnt/local-storage-cloud-side-cottage
 sudo mkdir -p /mnt/resource/
 sudo mkdir -p /mnt/local-storage-elasticsearch
 
@@ -95,7 +95,7 @@ kubectl apply -f deploy/k8s/service.yaml
 部署需要一些时间，您可以运行以下命令检查所有 Pod 是否都已成功运行 (STATUS 为 `Running`)：
 
 ```bash
-kubectl get pods -n djangoblog -w
+kubectl get pods -n cloud-side-cottage -w
 ```
 
 ### 步骤 5: 暴露应用到外部
@@ -110,7 +110,7 @@ kubectl apply -f deploy/k8s/gateway.yaml
 部署完成后，您可以通过 Ingress Controller 的外部 IP 地址来访问您的博客。执行以下命令获取地址：
 
 ```bash
-kubectl get ingress -n djangoblog
+kubectl get ingress -n cloud-side-cottage
 ```
 
 ### 步骤 6: 首次运行的初始化操作
@@ -118,11 +118,11 @@ kubectl get ingress -n djangoblog
 与 Docker 部署类似，首次运行时，您需要进入 DjangoBlog 应用的 Pod 来执行数据库初始化和创建管理员账户。
 
 ```bash
-# 首先，获取 djangoblog pod 的名称
-kubectl get pods -n djangoblog | grep djangoblog
+# 首先，获取 cloud-side-cottage pod 的名称
+kubectl get pods -n cloud-side-cottage | grep cloud-side-cottage
 
 # 进入其中一个 Pod (将 [pod-name] 替换为上一步获取到的名称)
-kubectl exec -it [pod-name] -n djangoblog -- bash
+kubectl exec -it [pod-name] -n cloud-side-cottage -- bash
 
 # 在 Pod 内部执行以下命令:
 # 创建超级管理员账户 (请按照提示操作)

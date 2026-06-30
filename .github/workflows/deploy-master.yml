@@ -34,8 +34,8 @@ concurrency:
 
 env:
   REGISTRY: registry.cn-shenzhen.aliyuncs.com
-  IMAGE_NAME: liangliangyy/djangoblog
-  NAMESPACE: djangoblog
+  IMAGE_NAME: cloud-side-cottage
+  NAMESPACE: cloud-side-cottage
 
 jobs:
   # Job 1: 检查 CI 状态（自动触发时）
@@ -187,22 +187,22 @@ jobs:
           
           # 更新deployment镜像
           echo "📦 更新deployment镜像为: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.deploy-params.outputs.image_tag }}"
-          kubectl set image deployment/djangoblog \
-            djangoblog=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.deploy-params.outputs.image_tag }} \
+          kubectl set image deployment/cloud-side-cottage \
+            cloud-side-cottage=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.deploy-params.outputs.image_tag }} \
             -n ${{ env.NAMESPACE }}
           
           # 重启deployment
           echo "🔄 重启deployment..."
-          kubectl -n ${{ env.NAMESPACE }} rollout restart deployment djangoblog
+          kubectl -n ${{ env.NAMESPACE }} rollout restart deployment cloud-side-cottage
           
           # 等待deployment完成
           echo "⏳ 等待deployment完成..."
-          kubectl rollout status deployment/djangoblog -n ${{ env.NAMESPACE }} --timeout=300s
+          kubectl rollout status deployment/cloud-side-cottage -n ${{ env.NAMESPACE }} --timeout=300s
           
           # 检查deployment状态
           echo "✅ 检查deployment状态..."
-          kubectl get deployment djangoblog -n ${{ env.NAMESPACE }}
-          kubectl get pods -l app=djangoblog -n ${{ env.NAMESPACE }}
+          kubectl get deployment cloud-side-cottage -n ${{ env.NAMESPACE }}
+          kubectl get pods -l app=cloud-side-cottage -n ${{ env.NAMESPACE }}
           
           echo "🎉 部署完成！"
           

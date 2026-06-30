@@ -4,7 +4,7 @@ from django.utils import timezone
 from django.utils.feedgenerator import Rss201rev2Feed
 
 from blog.models import Article
-from djangoblog.utils import CommonMarkdown
+from cloud_side_cottage.utils import CommonMarkdown
 
 
 class DjangoBlogFeed(Feed):

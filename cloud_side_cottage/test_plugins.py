@@ -7,14 +7,14 @@ from unittest.mock import Mock, patch
 
 from django.test import TestCase
 
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage.hook_constants import *
-from djangoblog.plugin_manage import hooks
-from djangoblog.plugin_manage.loader import load_plugins
-from djangoblog.test_base import BaseTestCase, PluginTestMixin
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage.hook_constants import *
+from cloud_side_cottage.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.loader import load_plugins
+from cloud_side_cottage.test_base import BaseTestCase, PluginTestMixin
 
 # 导入钩子常量
-from djangoblog.plugin_manage.hook_constants import HEAD_RESOURCES_HOOK, BODY_RESOURCES_HOOK
+from cloud_side_cottage.plugin_manage.hook_constants import HEAD_RESOURCES_HOOK, BODY_RESOURCES_HOOK
 
 
 class PluginHooksTest(TestCase, PluginTestMixin):
@@ -131,7 +131,7 @@ class BasePluginTest(BaseTestCase):
 class PluginLoaderTest(TestCase):
     """测试插件加载器"""
 
-    @patch('djangoblog.plugin_manage.loader.logger')
+    @patch('cloud_side_cottage.plugin_manage.loader.logger')
     def test_load_plugins(self, mock_logger):
         """测试加载插件"""
         plugins = load_plugins()

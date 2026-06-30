@@ -6,14 +6,15 @@ from django.conf import settings
 from django.contrib.admin.models import LogEntry
 from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.core.mail import EmailMultiAlternatives
-from django.db.models.signals import post_save
+from django.db.models.signals import post_save, post_delete
 from django.dispatch import receiver
 
+from blog.models import Article, Category, Tag, SideBar
 from comments.models import Comment
 from comments.utils import send_comment_email
-from djangoblog.spider_notify import SpiderNotify
-from djangoblog.utils import cache, expire_view_cache, delete_sidebar_cache, delete_view_cache
-from djangoblog.utils import get_current_site
+from cloud_side_cottage.spider_notify import SpiderNotify
+from cloud_side_cottage.utils import cache, expire_view_cache, delete_sidebar_cache, delete_view_cache
+from cloud_side_cottage.utils import get_current_site
 from oauth.models import OAuthUser
 
 logger = logging.getLogger(__name__)
@@ -48,6 +49,7 @@ def send_email_signal_handler(sender, **kwargs):
     except Exception as e:
         logger.error(f"失败邮箱号: {emailto}, {e}")
         log.send_result = False
+        log.error_message = str(e)[:2000]
     log.save()
 
 
@@ -57,7 +59,7 @@ def oauth_user_login_signal_handler(sender, **kwargs):
     oauthuser = OAuthUser.objects.get(id=id)
     site = get_current_site().domain
     if oauthuser.picture and not oauthuser.picture.find(site) >= 0:
-        from djangoblog.utils import save_user_avatar
+        from cloud_side_cottage.utils import save_user_avatar
         oauthuser.picture = save_user_avatar(oauthuser.picture)
         oauthuser.save()
 
@@ -116,8 +118,6 @@ def model_post_save_callback(
 
     # 文章相关的精细化缓存清理
     elif 'get_full_url' in dir(instance):
-        from blog.models import Article, Category, Tag
-
         if isinstance(instance, Article):
             # 清理文章列表首页缓存
             cache.delete('index_1')
@@ -168,6 +168,11 @@ def model_post_save_callback(
             delete_sidebar_cache()
             cache.delete('seo_processor')
 
+    # SideBar 增删时清理侧边栏缓存
+    if isinstance(instance, SideBar):
+        delete_sidebar_cache()
+        cache.delete('seo_processor')
+
 
 @receiver(user_logged_in)
 @receiver(user_logged_out)
@@ -176,3 +181,10 @@ def user_auth_callback(sender, request, user, **kwargs):
         logger.info(user)
         delete_sidebar_cache()
         # cache.clear()
+
+
+@receiver(post_delete, sender=SideBar)
+def sidebar_post_delete_callback(sender, instance, **kwargs):
+    """SideBar 删除时清理侧边栏缓存"""
+    delete_sidebar_cache()
+    cache.delete('seo_processor')

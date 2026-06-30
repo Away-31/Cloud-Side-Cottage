@@ -1,5 +1,5 @@
 {% if page_obj.paginator.num_pages > 1 %}
-<nav class="flex items-center justify-center gap-1 mt-8 pt-6 border-t border-border" role="navigation" aria-label="分页导航">
+<nav class="flex items-center justify-center gap-1 mt-8 pt-6 border-t border-border" data-aos="fade-up" role="navigation" aria-label="分页导航">
     {# Previous #}
     {% if page_obj.has_previous and previous_url %}
         <a href="{{ previous_url }}"

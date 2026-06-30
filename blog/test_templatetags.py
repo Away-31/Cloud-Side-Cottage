@@ -8,7 +8,7 @@ from django.test import RequestFactory
 
 from blog.models import Article
 from blog.templatetags.blog_tags import *
-from djangoblog.test_base import BaseTestCase
+from cloud_side_cottage.test_base import BaseTestCase
 
 
 class BlogTagsTest(BaseTestCase):

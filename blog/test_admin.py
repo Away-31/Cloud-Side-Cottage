@@ -8,7 +8,7 @@ from django.urls import reverse
 
 from blog.admin import ArticlelAdmin
 from blog.models import Article, Category, Tag
-from djangoblog.test_base import BaseTestCase, AdminTestMixin
+from cloud_side_cottage.test_base import BaseTestCase, AdminTestMixin
 
 
 class ArticleAdminTest(BaseTestCase, AdminTestMixin):

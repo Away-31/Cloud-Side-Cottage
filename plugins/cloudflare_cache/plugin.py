@@ -20,7 +20,7 @@ import logging
 from django.conf import settings
 from django.db.models.signals import post_save
 
-from djangoblog.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
 
 logger = logging.getLogger(__name__)
 

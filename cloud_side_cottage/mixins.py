@@ -206,7 +206,7 @@ class CachedListViewMixin:
         Returns:
             QuerySet: 查询结果
         """
-        from djangoblog.utils import cache
+        from cloud_side_cottage.utils import cache
 
         value = cache.get(cache_key)
         if value:

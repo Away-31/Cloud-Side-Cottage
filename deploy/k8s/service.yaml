@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: djangoblog
-  namespace: djangoblog
+  name: cloud-side-cottage
+  namespace: cloud-side-cottage
   labels:
-    app: djangoblog
+    app: cloud-side-cottage
 spec:
   selector:
-    app: djangoblog
+    app: cloud-side-cottage
   ports:
     - protocol: TCP
       port: 8000
@@ -18,7 +18,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: nginx
-  namespace: djangoblog
+  namespace: cloud-side-cottage
   labels:
     app: nginx
 spec:
@@ -34,7 +34,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: redis
-  namespace: djangoblog
+  namespace: cloud-side-cottage
   labels:
     app: redis
 spec:
@@ -50,7 +50,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: db
-  namespace: djangoblog
+  namespace: cloud-side-cottage
   labels:
     app: db
 spec:
@@ -66,7 +66,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: elasticsearch
-  namespace: djangoblog
+  namespace: cloud-side-cottage
   labels:
     app: elasticsearch
 spec:

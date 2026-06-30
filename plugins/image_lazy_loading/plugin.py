@@ -1,9 +1,9 @@
 import re
 import hashlib
 from urllib.parse import urlparse
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage import hooks
-from djangoblog.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
 
 
 class ImageOptimizationPlugin(BasePlugin):
@@ -172,7 +172,7 @@ class ImageOptimizationPlugin(BasePlugin):
         获取当前网站域名
         """
         try:
-            from djangoblog.utils import get_current_site
+            from cloud_side_cottage.utils import get_current_site
             return get_current_site().domain
         except:
             return ''

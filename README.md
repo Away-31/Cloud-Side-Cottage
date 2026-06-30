@@ -63,13 +63,13 @@ pip install -r requirements.txt
 ### 3. 项目配置
 
 - **数据库**:
-  打开 `djangoblog/settings.py` 文件，找到 `DATABASES` 配置项，修改为您的 MySQL 连接信息。
+  打开 `cloud_side_cottage/settings.py` 文件，找到 `DATABASES` 配置项，修改为您的 MySQL 连接信息。
 
   ```python
   DATABASES = {
       'default': {
           'ENGINE': 'django.db.backends.mysql',
-          'NAME': 'djangoblog',
+          'NAME': 'cloud_side_cottage',
           'USER': 'root',
           'PASSWORD': 'your_password',
           'HOST': '127.0.0.1',
@@ -79,7 +79,7 @@ pip install -r requirements.txt
   ```
   在 MySQL 中创建数据库:
   ```sql
-  CREATE DATABASE `djangoblog` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE DATABASE `cloud_side_cottage` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
   ```
 
 - **更多配置**:

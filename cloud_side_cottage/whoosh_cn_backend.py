@@ -752,7 +752,7 @@ class WhooshSearchBackend(BaseSearchBackend):
                     # 高亮正文 - 返回markdown片段，让模板处理
                     if 'body' in additional_fields and additional_fields['body']:
                         import re
-                        from djangoblog.utils import CommonMarkdown
+                        from cloud_side_cottage.utils import CommonMarkdown
 
                         # 先转换为HTML，便于提取摘要
                         html_content = CommonMarkdown.get_markdown(additional_fields['body'])

@@ -58,3 +58,21 @@ class BlogUserAdmin(UserAdmin):
     list_display_links = ('id', 'username')
     ordering = ('-id',)
     search_fields = ('username', 'nickname', 'email')
+
+    # Django 5.2+ adds usable_password to add_fieldsets, but BlogUser model
+    # doesn't have this field. Override to remove it.
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": ("username", "password1", "password2"),
+            },
+        ),
+    )
+
+    def get_form(self, request, obj=None, **kwargs):
+        # Use BlogUserCreationForm for add, BlogUserChangeForm for edit
+        if obj is None:
+            kwargs.setdefault("form", self.add_form)
+        return super().get_form(request, obj, **kwargs)

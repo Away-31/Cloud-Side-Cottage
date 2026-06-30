@@ -17,7 +17,7 @@ ELASTICSEARCH_DSL = {
 ```python
 HAYSTACK_CONNECTIONS = {
     'default': {
-        'ENGINE': 'djangoblog.elasticsearch_backend.ElasticSearchEngine',
+        'ENGINE': 'cloud_side_cottage.elasticsearch_backend.ElasticSearchEngine',
     },
 }
 ```

@@ -1,8 +1,8 @@
 import re
 from urllib.parse import urlparse
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage import hooks
-from djangoblog.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_CONTENT_HOOK_NAME
 
 
 class ExternalLinksPlugin(BasePlugin):
@@ -15,7 +15,7 @@ class ExternalLinksPlugin(BasePlugin):
         hooks.register(ARTICLE_CONTENT_HOOK_NAME, self.process_external_links)
 
     def process_external_links(self, content, *args, **kwargs):
-        from djangoblog.utils import get_current_site
+        from cloud_side_cottage.utils import get_current_site
         site_domain = get_current_site().domain
 
         # 正则表达式查找所有 <a> 标签

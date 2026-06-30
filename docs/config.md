@@ -143,7 +143,7 @@ npm run build
 
 ### 配色方案
 
-支持 8 种配色主题，可在 `djangoblog/settings.py` 中配置：
+支持 8 种配色主题，可在 `cloud_side_cottage/settings.py` 中配置：
 
 ```python
 # 在模板中设置

@@ -45,7 +45,7 @@ docker-compose -f docker-compose.yml -f deploy/docker-compose/docker-compose.es.
 当容器首次启动后，您需要进入容器来执行一些初始化命令。
 
 ```bash
-# 进入 djangoblog 应用容器
+# 进入 cloud-side-cottage 应用容器
 docker-compose exec web bash
 
 # 在容器内执行以下命令:
@@ -77,13 +77,13 @@ docker run -d \
   -e DJANGO_MYSQL_HOST='your-mysql-host' \
   -e DJANGO_MYSQL_USER='your-mysql-user' \
   -e DJANGO_MYSQL_PASSWORD='your-mysql-password' \
-  -e DJANGO_MYSQL_DATABASE='djangoblog' \
-  --name djangoblog \
+  -e DJANGO_MYSQL_DATABASE='cloud_side_cottage' \
+  --name cloud-side-cottage \
   liangliangyy/djangoblog:latest
 ```
 
 - **访问您的博客**: 启动完成后，访问 `http://127.0.0.1:8000`。
-- **创建管理员**: `docker exec -it djangoblog python manage.py createsuperuser`
+- **创建管理员**: `docker exec -it cloud-side-cottage python manage.py createsuperuser`
 
 ## 4. 配置说明 (环境变量)
 
@@ -95,9 +95,9 @@ docker run -d \
 | `DJANGO_DEBUG`          | `False`                                                                  | 是否开启 Django 的调试模式                                          |
 | `DJANGO_MYSQL_HOST`     | `mysql`                                                                  | 数据库主机名                                                        |
 | `DJANGO_MYSQL_PORT`     | `3306`                                                                   | 数据库端口                                                          |
-| `DJANGO_MYSQL_DATABASE` | `djangoblog`                                                             | 数据库名称                                                          |
+| `DJANGO_MYSQL_DATABASE` | `cloud_side_cottage`                                                             | 数据库名称                                                          |
 | `DJANGO_MYSQL_USER`     | `root`                                                                   | 数据库用户名                                                        |
-| `DJANGO_MYSQL_PASSWORD` | `djangoblog_123`                                                         | 数据库密码                                                          |
+| `DJANGO_MYSQL_PASSWORD` | `csc_123`                                                         | 数据库密码                                                          |
 | `DJANGO_REDIS_URL`      | `redis:6379/0`                                                           | Redis 连接地址 (用于缓存)                                           |
 | `DJANGO_ELASTICSEARCH_HOST` | `elasticsearch:9200`                                                 | Elasticsearch 主机地址                                              |
 | `DJANGO_EMAIL_HOST`     | `smtp.example.org`                                                       | 邮件服务器地址                                                      |

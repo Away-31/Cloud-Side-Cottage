@@ -1,7 +1,7 @@
 import logging
-from djangoblog.plugin_manage.base_plugin import BasePlugin
-from djangoblog.plugin_manage import hooks
-from djangoblog.plugin_manage.hook_constants import ARTICLE_DETAIL_LOAD
+from cloud_side_cottage.plugin_manage.base_plugin import BasePlugin
+from cloud_side_cottage.plugin_manage import hooks
+from cloud_side_cottage.plugin_manage.hook_constants import ARTICLE_DETAIL_LOAD
 from blog.models import Article
 
 logger = logging.getLogger(__name__)

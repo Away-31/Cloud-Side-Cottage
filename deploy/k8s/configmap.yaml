@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: web-nginx-config
-  namespace: djangoblog
+  namespace: cloud-side-cottage
 data:
   nginx.conf: |
     user  nginx;
@@ -41,15 +41,15 @@ data:
         # Include server configurations
         include /etc/nginx/conf.d/*.conf;
     }
-  djangoblog.conf: |
+  cloud-side-cottage.conf: |
     server {
         server_name lylinux.net;
-        root /code/djangoblog/collectedstatic/;
+        root /code/cloud-side-cottage/collectedstatic/;
         listen 80;
         keepalive_timeout 70;
         location /static/ {
             expires max;
-            alias /code/djangoblog/collectedstatic/;
+            alias /code/cloud-side-cottage/collectedstatic/;
         }
 
         location ~* (robots\.txt|ads\.txt|favicon\.ico|favion\.ico|crossdomain\.xml|google93fd32dbd906620a\.html|BingSiteAuth\.xml|baidu_verify_Ijeny6KrmS\.html)$ {
@@ -66,7 +66,7 @@ data:
             proxy_set_header X-NginX-Proxy true;
             proxy_redirect off;
             if (!-f $request_filename) {
-                proxy_pass http://djangoblog:8000;
+                proxy_pass http://cloud-side-cottage:8000;
                 break;
             }
         }
@@ -82,8 +82,8 @@ data:
         server_name resource.lylinux.net;
         root /resource/;
 
-        location /djangoblog/ {
-            alias /code/djangoblog/collectedstatic/;
+        location /cloud-side-cottage/ {
+            alias /code/cloud-side-cottage/collectedstatic/;
         }
 
         access_log off;
@@ -102,10 +102,10 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: djangoblog-env
-  namespace: djangoblog
+  name: cloud-side-cottage-env
+  namespace: cloud-side-cottage
 data:
-  DJANGO_MYSQL_DATABASE: djangoblog
+  DJANGO_MYSQL_DATABASE: cloud_side_cottage
   DJANGO_MYSQL_USER: root
   DJANGO_MYSQL_PASSWORD: QQQQwww123!@#
   DJANGO_MYSQL_HOST: db
@@ -113,7 +113,7 @@ data:
   DJANGO_REDIS_URL: "redis:6379"
   DJANGO_DEBUG: "False"
   MYSQL_ROOT_PASSWORD: QQQQwww123!@#
-  MYSQL_DATABASE: djangoblog
+  MYSQL_DATABASE: cloud_side_cottage
   MYSQL_PASSWORD: QQQQwww123!@#
   DJANGO_SECRET_KEY: k8s-test-secret-key-12345678
 

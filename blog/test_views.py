@@ -5,7 +5,7 @@ Blog Views 测试
 from django.urls import reverse
 
 from blog.models import Article
-from djangoblog.test_base import BaseTestCase, ViewTestMixin
+from cloud_side_cottage.test_base import BaseTestCase, ViewTestMixin
 
 
 class ArticleViewTest(BaseTestCase, ViewTestMixin):

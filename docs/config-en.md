@@ -141,7 +141,7 @@ Users can manually toggle the theme using the button in the top-right corner of 
 
 ### Color Schemes
 
-Supports 8 color themes, configurable in `djangoblog/settings.py`:
+Supports 8 color themes, configurable in `cloud_side_cottage/settings.py`:
 
 ```python
 # Set in template context

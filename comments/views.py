@@ -6,7 +6,7 @@ from django.views import View
 
 from accounts.models import BlogUser
 from blog.models import Article
-from djangoblog.base_views import AuthenticatedFormView
+from cloud_side_cottage.base_views import AuthenticatedFormView
 from .forms import CommentForm
 from .models import Comment, CommentReaction
 
@@ -48,7 +48,7 @@ class CommentPostView(AuthenticatedFormView):
             raise ValidationError("该文章评论已关闭.")
         comment = form.save(False)
         comment.article = article
-        from djangoblog.utils import get_blog_setting
+        from cloud_side_cottage.utils import get_blog_setting
         settings = get_blog_setting()
         if not settings.comment_need_review:
             comment.is_enable = True

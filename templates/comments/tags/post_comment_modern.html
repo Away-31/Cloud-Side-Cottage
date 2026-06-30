@@ -28,6 +28,8 @@
                 <textarea
                     name="{{ form.body.html_name }}"
                     id="{{ form.body.id_for_label }}"
+                    x-model="replyContent"
+                    x-ref="textarea"
                     class="w-full resize-y rounded-lg border border-border bg-background px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     placeholder="写下你的评论…（支持 Markdown 语法）"
                     rows="5"
@@ -42,6 +44,20 @@
                         <span>{{ form.body.errors }}</span>
                     </div>
                 {% endif %}
+            </div>
+
+            {# 快捷 Emoji 插入栏 #}
+            <div x-data="{ insertEmoji(emoji) { replyContent += emoji; $refs.textarea.focus(); } }"
+                 class="flex items-center gap-1.5 border-t border-border px-4 md:px-5 py-2 bg-secondary/20">
+                <span class="text-[11px] font-medium text-muted-foreground mr-1">快速表情</span>
+                <template x-for="emoji in ['👍','❤️','😂','😮','😢','🔥','🎉','💯','👏','🙏']" :key="emoji">
+                    <button @click="insertEmoji(emoji)"
+                            type="button"
+                            class="size-7 flex items-center justify-center rounded-md text-sm hover:bg-secondary transition-colors"
+                            x-text="emoji"
+                            :title="emoji">
+                    </button>
+                </template>
             </div>
 
             <!-- 隐藏字段 -->

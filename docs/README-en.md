@@ -63,13 +63,13 @@ pip install -r requirements.txt
 ### 3. Project Configuration
 
 - **Database**:
-  Open `djangoblog/settings.py`, locate the `DATABASES` section, and update it with your MySQL connection details.
+  Open `cloud_side_cottage/settings.py`, locate the `DATABASES` section, and update it with your MySQL connection details.
 
   ```python
   DATABASES = {
       'default': {
           'ENGINE': 'django.db.backends.mysql',
-          'NAME': 'djangoblog',
+          'NAME': 'cloud_side_cottage',
           'USER': 'root',
           'PASSWORD': 'your_password',
           'HOST': '127.0.0.1',
@@ -79,7 +79,7 @@ pip install -r requirements.txt
   ```
   Create the database in MySQL:
   ```sql
-  CREATE DATABASE `djangoblog` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE DATABASE `cloud_side_cottage` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
   ```
 
 - **More Configurations**:

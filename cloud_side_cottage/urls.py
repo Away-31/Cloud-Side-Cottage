@@ -1,4 +1,4 @@
-"""djangoblog URL Configuration
+"""Cloud-Side-Cottage URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/1.10/topics/http/urls/
@@ -24,10 +24,10 @@ from django.http import JsonResponse
 import time
 
 from blog.views import EsSearchView
-from djangoblog.admin_site import admin_site
-from djangoblog.elasticsearch_backend import ElasticSearchModelSearchForm
-from djangoblog.feeds import DjangoBlogFeed
-from djangoblog.sitemap import ArticleSiteMap, CategorySiteMap, StaticViewSitemap, TagSiteMap, UserSiteMap
+from cloud_side_cottage.admin_site import admin_site
+from cloud_side_cottage.elasticsearch_backend import ElasticSearchModelSearchForm
+from cloud_side_cottage.feeds import DjangoBlogFeed
+from cloud_side_cottage.sitemap import ArticleSiteMap, CategorySiteMap, StaticViewSitemap, TagSiteMap, UserSiteMap
 
 sitemaps = {
 

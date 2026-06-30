@@ -28,8 +28,8 @@ Before you begin, please ensure you have the following:
 We recommend deploying all DjangoBlog-related resources in a dedicated namespace for better management.
 
 ```bash
-# Create a namespace named 'djangoblog'
-kubectl create namespace djangoblog
+# Create a namespace named 'cloud-side-cottage'
+kubectl create namespace cloud-side-cottage
 ```
 
 ### Step 2: Configure Persistent Storage
@@ -42,7 +42,7 @@ ssh user@master-node
 
 # Create the required storage directories
 sudo mkdir -p /mnt/local-storage-db
-sudo mkdir -p /mnt/local-storage-djangoblog
+sudo mkdir -p /mnt/local-storage-cloud-side-cottage
 sudo mkdir -p /mnt/resource/
 sudo mkdir -p /mnt/local-storage-elasticsearch
 
@@ -95,7 +95,7 @@ kubectl apply -f deploy/k8s/service.yaml
 The deployment may take some time. You can run the following command to check if all Pods are running successfully (STATUS should be `Running`):
 
 ```bash
-kubectl get pods -n djangoblog -w
+kubectl get pods -n cloud-side-cottage -w
 ```
 
 ### Step 5: Expose the Application Externally
@@ -110,7 +110,7 @@ kubectl apply -f deploy/k8s/gateway.yaml
 Once deployed, you can access your blog via the external IP address of your Ingress Controller. Use the following command to find the address:
 
 ```bash
-kubectl get ingress -n djangoblog
+kubectl get ingress -n cloud-side-cottage
 ```
 
 ### Step 6: First-Time Initialization
@@ -118,11 +118,11 @@ kubectl get ingress -n djangoblog
 Similar to the Docker deployment, you need to get a shell into the DjangoBlog application Pod to perform database initialization and create a superuser on the first run.
 
 ```bash
-# First, get the name of a djangoblog pod
-kubectl get pods -n djangoblog | grep djangoblog
+# First, get the name of a cloud-side-cottage pod
+kubectl get pods -n cloud-side-cottage | grep cloud-side-cottage
 
 # Exec into one of the Pods (replace [pod-name] with the name from the previous step)
-kubectl exec -it [pod-name] -n djangoblog -- bash
+kubectl exec -it [pod-name] -n cloud-side-cottage -- bash
 
 # Inside the Pod, run the following commands:
 # Create a superuser account (follow the prompts)

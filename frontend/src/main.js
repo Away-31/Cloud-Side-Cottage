@@ -28,6 +28,7 @@ import backToTop from './components/backToTop.js';
 import navigation from './components/navigation.js';
 import imageLightbox from './components/imageLightbox.js';
 import reactionPicker from './components/reactionPicker.js';
+import searchAutocomplete from './components/searchAutocomplete.js';
 
 // 注册全局Alpine数据
 Alpine.data('commentSystem', commentSystem);
@@ -35,6 +36,7 @@ Alpine.data('backToTop', backToTop);
 Alpine.data('navigation', navigation);
 Alpine.data('imageLightbox', imageLightbox);
 Alpine.data('reactionPicker', reactionPicker);
+Alpine.data('searchAutocomplete', searchAutocomplete);
 
 // 全局工具函数
 window.Alpine = Alpine;
@@ -51,6 +53,88 @@ initCodeCopyFeature();
 
 // 初始化旧版评论回复功能
 initLegacyCommentsFeature();
+
+// ==============================
+// AOS 滚动入场动画
+// ==============================
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
+function initAOS() {
+  AOS.init({
+    duration: 600,
+    once: false,
+    offset: 80,
+    easing: 'ease-out-cubic',
+  });
+}
+
+// HTMX 内容替换后重新触发 AOS
+document.addEventListener('htmx:afterSwap', () => {
+  setTimeout(() => AOS.refresh(), 100);
+});
+
+// 页面完全加载后初始化
+if (document.readyState === 'complete') {
+  initAOS();
+} else {
+  window.addEventListener('load', initAOS);
+}
+
+// ==============================
+// 鼠标跟随光晕效果
+// ==============================
+(function initMouseGlow() {
+  // 创建光晕元素，直接挂到 body 下，避免被父级 stacking context 遮挡
+  const glow = document.createElement('div');
+  glow.className = 'mouse-glow';
+  glow.style.cssText = [
+    'position: fixed',
+    'top: 0',
+    'left: 0',
+    'width: 700px',
+    'height: 700px',
+    'border-radius: 50%',
+    'background: radial-gradient(circle, rgba(102, 126, 234, 0.10) 0%, transparent 70%)',
+    'pointer-events: none',
+    'z-index: 9999',
+    'transform: translate(-350px, -350px)',
+    'transition: opacity 0.3s ease',
+    'opacity: 0',
+    'will-change: transform',
+  ].join(';');
+  document.body.appendChild(glow);
+
+  // 暗色模式适配
+  const darkObserver = new MutationObserver(() => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    glow.style.background = isDark
+      ? 'radial-gradient(circle, rgba(129, 140, 248, 0.10) 0%, transparent 70%)'
+      : 'radial-gradient(circle, rgba(102, 126, 234, 0.10) 0%, transparent 70%)';
+  });
+  darkObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  let rafId = null;
+
+  function updateGlow(e) {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      glow.style.transform = 'translate(' + (e.clientX - 350) + 'px, ' + (e.clientY - 350) + 'px)';
+      glow.style.opacity = '1';
+      rafId = null;
+    });
+  }
+
+  document.addEventListener('mousemove', updateGlow, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    glow.style.opacity = '0';
+  });
+
+  // 进入页面时先隐藏，鼠标移动后才显示
+  document.addEventListener('mouseenter', () => {
+    glow.style.opacity = '1';
+  });
+})();
 
 // HTMX 配置
 htmx.config.defaultSwapStyle = 'innerHTML';

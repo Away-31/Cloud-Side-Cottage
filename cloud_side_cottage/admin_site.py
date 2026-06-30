@@ -8,7 +8,7 @@ from blog.admin import *
 from blog.models import *
 from comments.admin import *
 from comments.models import *
-from djangoblog.logentryadmin import LogEntryAdmin
+from cloud_side_cottage.logentryadmin import LogEntryAdmin
 from oauth.admin import *
 from oauth.models import *
 from owntracks.admin import *
@@ -18,8 +18,8 @@ from servermanager.models import *
 
 
 class DjangoBlogAdminSite(AdminSite):
-    site_header = 'djangoblog administration'
-    site_title = 'djangoblog site admin'
+    site_header = 'Cloud-Side-Cottage administration'
+    site_title = 'Cloud-Side-Cottage site admin'
 
     def __init__(self, name='admin'):
         super().__init__(name)

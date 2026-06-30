@@ -11,9 +11,9 @@ from django.utils.translation import gettext_lazy as _
 from mdeditor.fields import MDTextField
 from uuslug import slugify
 
-from djangoblog.utils import cache_decorator, cache
-from djangoblog.utils import get_current_site
-from djangoblog.constants import CacheTimeout, CacheKey
+from cloud_side_cottage.utils import cache_decorator, cache
+from cloud_side_cottage.utils import get_current_site
+from cloud_side_cottage.constants import CacheTimeout, CacheKey
 
 logger = logging.getLogger(__name__)
 
@@ -401,5 +401,5 @@ class BlogSettings(models.Model):
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        from djangoblog.utils import cache
+        from cloud_side_cottage.utils import cache
         cache.clear()

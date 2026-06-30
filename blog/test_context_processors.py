@@ -9,7 +9,7 @@ from django.utils import timezone
 from accounts.models import BlogUser
 from blog.context_processors import seo_processor
 from blog.models import Category, Article
-from djangoblog.utils import cache
+from cloud_side_cottage.utils import cache
 
 
 class SeoProcessorTest(TestCase):

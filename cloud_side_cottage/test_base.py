@@ -233,7 +233,7 @@ class PluginTestMixin:
 
     def assert_plugin_hook_registered(self, plugin, hook_name):
         """断言插件钩子已注册"""
-        from djangoblog.plugin_manage import hooks
+        from cloud_side_cottage.plugin_manage import hooks
         registered_hooks = hooks._hooks.get(hook_name, [])
         self.assertTrue(len(registered_hooks) > 0, f"No hooks registered for {hook_name}")
 

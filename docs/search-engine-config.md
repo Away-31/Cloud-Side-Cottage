@@ -32,7 +32,7 @@ docker run -d -p 9200:9200 -e "discovery.type=single-node" elasticsearch:8.6.1
 ./bin/elasticsearch
 ```
 
-2. **编辑 `djangoblog/settings.py`：**
+2. **编辑 `cloud_side_cottage/settings.py`：**
 
 取消以下配置的注释：
 
@@ -80,7 +80,7 @@ python manage.py runserver
 
 ### 开发环境手动配置
 
-编辑 `djangoblog/settings.py`，在搜索引擎配置部分添加：
+编辑 `cloud_side_cottage/settings.py`，在搜索引擎配置部分添加：
 
 ```python
 ELASTICSEARCH_DSL = {
@@ -152,7 +152,7 @@ services:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: djangoblog-es-config
+  name: cloud-side-cottage-es-config
 data:
   DJANGO_ELASTICSEARCH_HOST: "http://elasticsearch-service:9200"
   ELASTICSEARCH_VERIFY_CERTS: "false"
@@ -161,7 +161,7 @@ data:
 apiVersion: v1
 kind: Secret
 metadata:
-  name: djangoblog-es-secret
+  name: cloud-side-cottage-es-secret
 type: Opaque
 stringData:
   ELASTICSEARCH_USERNAME: elastic
@@ -171,7 +171,7 @@ stringData:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: djangoblog
+  name: cloud-side-cottage
 spec:
   template:
     spec:
@@ -179,9 +179,9 @@ spec:
       - name: web
         envFrom:
         - configMapRef:
-            name: djangoblog-es-config
+            name: cloud-side-cottage-es-config
         - secretRef:
-            name: djangoblog-es-secret
+            name: cloud-side-cottage-es-secret
 ```
 
 ## 切换搜索引擎

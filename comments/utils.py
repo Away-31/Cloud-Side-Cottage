@@ -2,8 +2,8 @@ import logging
 
 from django.utils.translation import gettext_lazy as _
 
-from djangoblog.utils import get_current_site
-from djangoblog.utils import send_email
+from cloud_side_cottage.utils import get_current_site
+from cloud_side_cottage.utils import send_email
 
 logger = logging.getLogger(__name__)
 
